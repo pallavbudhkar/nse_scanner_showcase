@@ -1,0 +1,92 @@
+# 🏗️ System Architecture & Quantitative Engine Design
+
+This document details the core engineering architecture, data isolation model, database schema, and algorithmic pipelines powering **NSE Institutional Delivery Radar**.
+
+---
+
+## 1. Vectorized Breakout & Price Action Pipelines
+
+The screening subsystem operates over ~2,000+ active NSE cash equities using vectorized **Pandas** and **NumPy** pipelines backed by local SQLite indexing, completing full market scans in under 2 seconds.
+
+### Delivery-Volume Anomaly Screening
+* **Delivery Surge Multiple:** Compares session delivery quantity (`deliv_qty`) and traded volume (`ttl_trd_qnty`) against a rolling 10-trading-day baseline ($\ge 2.0\times$ surge threshold).
+* **Demat Absorption Gate:** Requires elevated physical delivery percentage ($\ge 45\text{–}50\%$) combined with bullish close-in-session range position to separate genuine institutional accumulation from intraday churn.
+* **Liquidity-Adjusted Turnover Tiers:**
+
+| Tier Code | Daily Delivery Value | Characteristics & Gating |
+| :--- | :--- | :--- |
+| **HDV** | $> \text{₹}5\text{ Cr}$ | Institutional large/mid-cap participation |
+| **MDV** | $\text{₹}1\text{ Cr} - \text{₹}5\text{ Cr}$ | Quality emerging mid/small-cap momentum |
+| **LDV** | $\text{₹}20\text{L} - \text{₹}1\text{ Cr}$ | Selective high-conviction swing setups |
+| **VLDV** | $< \text{₹}20\text{L}$ | Excluded from automated recommendations via ₹1 Cr turnover floor |
+
+### Classical Price Action & Sector Breadth
+* **52-Week Low Value Reversal:** Detects fundamentally sound companies stabilizing within tight proximity of 52W lows with rising delivery absorption.
+* **Stage-1 Base Coils & Mean Reversion:** Flags volatility contraction near 52W highs and oversold RSI snapbacks.
+* **Sector Counter-Trend Radar:** Evaluates NSE sector index breadth and isolates relative-strength leaders bucking broad market weakness.
+
+---
+
+## 2. Conviction Scoring & Confluent S&R Engine
+
+### 5-Pillar Institutional Conviction Score (ICS: 0–100)
+Every candidate receives an objective, transparent composite score across five institutional dimensions:
+
+1. **Delivery & Volume Footprint (25 pts):** Surge multiple relative to 10-day baseline and delivery absorption %.
+2. **F&O Derivatives Smart Money (20 pts):** Alignment with Futures Open Interest build-up (`Long Build-Up` / `Short Covering`).
+3. **NSE Bulk & Block Deals (20 pts):** Institutional deal footprint verified against daily exchange disclosures.
+4. **Brokerage Analyst Consensus (20 pts):** Aggregated research house ratings and consensus target upside.
+5. **Institutional & Promoter Base (15 pts):** FII + DII float stability and promoter skin-in-the-game.
+
+### Confluent Support/Resistance & Anti-Stop-Hunting Buffer
+Instead of arbitrary percentage stops, the Confluent Level Engine anchors risk levels to real market microstructure:
+* **Support Floors:** Synthesizes 20-EMA, 50-DMA, 20D/30D swing lows, SuperTrend dynamic support, and Volume Point of Control (VPOC).
+* **Psychological Stop-Hunt Protection:** If a calculated stop-loss sits inside a vulnerable liquidity sweep cluster around a psychological round number $R$ ($0.995R \le \text{SL} \le 1.012R$), the engine automatically nudges the stop below the round level ($0.992R$, subject to max-risk bounds) to avoid stop-hunting wicks.
+* **Target Front-Running:** Targets sitting near round sell walls are nudged slightly below ($0.994R$) to improve limit fill probability.
+
+---
+
+## 3. India 2030 Mega-Trends & Accumulation Engine
+
+Designed for 1–5+ year compounding across five structural secular themes:
+1. ⚡ **Semiconductors & EMS**
+2. 🌿 **Renewable Energy & Energy Transition**
+3. 🛡️ **Defence & Aerospace**
+4. 🏗️ **Capital Goods & Manufacturing**
+5. 🧠 **AI, Data Centers & Digital Infrastructure**
+
+Each pure-play (50+ curated leaders plus custom user-mapped symbols) is scored across:
+* **Fundamental Quality & Moat Score (0–100):** Evaluates ROCE/ROE capital efficiency, Sales/PAT YoY growth, Debt/Equity solvency, and FII/DII ownership.
+* **Technical Accumulation Stage Classifier:** Prevents chasing extended rallies by separating holdings into:
+  * `🟢 Prime Dip Accumulation Zone` (pullback near 50/200-DMA support + healthy RSI)
+  * `🚀 Emerging Base Breakout` (clearing multi-week consolidation on volume)
+  * `🛡️ Base Building` (range consolidation suited for staggered tranches)
+  * `⚠️ Overextended` ($>15\%$ stretched above 50-DMA or overbought RSI)
+* **Portfolio Gap Analyzer:** Computes live capital exposure per theme across connected Demat accounts and flags 0% allocation blind spots.
+
+---
+
+## 4. Multi-Demat FIFO Accounting & Indian Tax Engine
+
+### Privacy-Isolated Dual Database Topology
+
+```mermaid
+erDiagram
+    daily_bhavcopy ||--o{ fo_open_interest : "symbol + date"
+    daily_bhavcopy ||--o{ bulk_block_deals : "symbol + date"
+    stock_fundamentals ||--o{ broker_research_reports : "symbol"
+    system_audit_log ||--o{ ai_dossiers : "symbol + date"
+
+    portfolio_accounts ||--o{ user_portfolio : "account_name"
+    portfolio_accounts ||--o{ portfolio_lots : "FIFO tax lots"
+    portfolio_accounts ||--o{ realized_trades : "closed exits"
+    portfolio_accounts ||--o{ capital_ledger : "cash margins"
+```
+
+* **Public Market Tables (`daily_bhavcopy`, `fo_open_interest`, `stock_fundamentals`, `system_audit_log`, `ai_dossiers`, `fii_dii_daily`):** Market-wide exchange data, safely eligible for optional cloud sync.
+* **Air-Gapped Personal Vault (`user_portfolio`, `portfolio_lots`, `realized_trades`, `capital_ledger`):** Remains 100% local in SQLite (`nse_data.db`), never transmitted externally.
+
+### Statutory FIFO & Finance Act 2024 Tax Rules
+* **Live + Manual Hybrid Sync:** Supports OAuth 2.0 direct synchronization with **Upstox API v2** alongside multi-year CSV/Excel `.xlsx` trade book ingestion for manual brokers (ICICI Direct, Zerodha, HDFC Securities).
+* **FIFO Lot Matching:** Matches sell executions chronologically against oldest open purchase lots to determine exact realized P&L and holding duration.
+* **Tax Regime Engine:** Computes Short-Term Capital Gains (**STCG at 20%**) vs. Long-Term Capital Gains (**LTCG at 12.5%** above the **₹1.25 Lakh** annual exemption per PAN/account), generates **330–365 day LTCG cliff alerts**, identifies **Tax-Loss Harvesting** candidates, and exports styled **CA-ready ITR-2 / Schedule CG Excel workbooks** via `OpenPyXL`.

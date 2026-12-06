@@ -1,0 +1,12 @@
+# macOS / OS metadata
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Env / local temp
+.env
+*.log
