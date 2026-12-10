@@ -1,10 +1,10 @@
 # 🧪 Testing, Quality Assurance & Verification Strategy
 
-Reliability across financial calculations, tax accounting, external broker/exchange APIs, and recommendation gating is enforced through **120 automated `unittest` cases** across five modular test suites.
+Reliability across financial calculations, tax accounting, external broker/exchange APIs, AI failover, and recommendation gating is enforced through **135 automated `unittest` cases** across eight modular test suites.
 
 ---
 
-## 📊 Test Suite Inventory (120 Automated Tests)
+## 📊 Test Suite Inventory (135 Automated Tests)
 
 | Suite File | Cases | Focus & Verified Invariants |
 | :--- | :---: | :--- |
@@ -12,8 +12,11 @@ Reliability across financial calculations, tax accounting, external broker/excha
 | **`test_upstox_integration.py`** | **7** | Upstox API v2 OAuth authorization URL formatting, SEBI 03:30 AM daily token expiration validation, funds/margin parsing, and atomic SQLite holding reconciliation. |
 | **`test_nse_mcp_client.py`** | **7** | JSON-RPC 2.0 `tools/call` payload serialization and nested content unwrapping, live index key normalization, exchange market breadth mapping, corporate action lookahead alerting, historical candle parsing, and 3-failure circuit breaker short-circuiting. |
 | **`test_thematic_engine.py`** | **6** | Five-theme taxonomy completeness, 0–100 Fundamental Quality & Moat scoring, Accumulation Stage classification (Dip vs. Breakout vs. Overextended), SQLite custom pure-play CRUD, and portfolio exposure gap analysis. |
+| **`test_copilot_engine.py`** | **6** | Market Saarthi symbol extraction (including exchange-phrase safety), deterministic Closest-to-SL/Target rankings, scale-in guardrails, SQLite thread persistence, Gemini `429`/`503` failover, Claude SSE, and Local Ollama fallback attribution. |
+| **`test_ollama_maintenance.py`** | **5** | Strict zero-deletion guarantee, `< 10 GB` free-disk download block, `ollama.com` tag discovery, 5-gate Devanagari Hindi & Plain English jargon scoring, and benchmark-ranked model selection. |
+| **`test_portfolio_enhancements.py`** | **4** | Legacy broker symbol aliasing, corporate split/demerger cost adjustment, capital ledger reconciliation, auto-safety stop generation, tax-aware capital rotation (`LTCG`/`STCG`), and Saarthi advice outcome tracking. |
 | **`test_icici_manual_system.py`** | **3** | Full and partial trade exit accounting with brokerage charges, STCG/LTCG classification, lot quantity decrementing, and native Excel `.xlsx` broker statement header detection with disclaimer stripping. |
-| **Total** | **120** | **Executed cleanly via `unittest` with mocked network/API boundaries** |
+| **Total** | **135** | **Executed cleanly via `unittest` with mocked network/API boundaries** |
 
 ---
 

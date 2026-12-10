@@ -60,3 +60,26 @@ sequenceDiagram
 1. **Zero-Auth Benchmark Accuracy:** Eliminates dependency on daily expiring broker OAuth tokens for live **Nifty 50**, **Bank Nifty**, **Nifty Midcap 100**, and **Nifty Smallcap 100** levels.
 2. **Exchange-Wide Market Breadth:** Automatically fetches official NSE Advance/Decline counts when local end-of-day Bhavcopy has not yet been ingested.
 3. **Impending Corporate Action Risk Alerts:** Queries official NSE dividend, split, bonus, and rights ex-dates to surface alert banners (e.g., `⚠️ NSE Action (in 3d): DIVIDEND`) directly on breakout candidate cards and inside stock dossiers.
+
+---
+
+## 3. 🧭 Market Saarthi Conversational Advisor & Model Resilience
+
+Beyond static single-stock dossiers, **🧭 Market Saarthi** provides an interactive, live-grounded portfolio assistant (`copilot_engine.py`) with strict factual and UX guardrails:
+
+* **Deterministic Pre-Ranking & Anti-Hijack Parsing:** Prevents generic market words (such as *"portfolio"* or *"NSE corporate actions"*) from falsely locking onto individual ticker codes, and pre-computes exact **% Room Above Stop Loss**, **% Remaining Upside to Target**, and risk-capped tranche averaging scenarios in Python before invoking any LLM — preventing arithmetic guesswork across multi-account holdings.
+* **Plain English & Pure Devanagari Hindi (`हिंदी`):** Offers three dedicated communication modes: **Plain English** (no unexplained acronyms; unavoidable terms are explained inline), **Devanagari Hindi (`देवनागरी`)** without mixed Roman slang, and **Pro Technical** mode.
+* **Multi-Tier Failover Ladder & Honest Attribution:**
+  1. Executes cloud Gemini requests; if Google Search Grounding triggers quota errors (`429`), automatically retries Direct Gemini fed with Python's live Upstox/NSE/Google News RSS telemetry.
+  2. On transient congestion (`503 UNAVAILABLE`), steps automatically to backup Gemini Flash models before touching local fallback.
+  3. If all cloud engines are exhausted or unavailable, seamlessly falls back to the top benchmark-verified **Local Ollama** model (`gemma4:e4b` / `qwen3.5:latest`) while emitting an explicit banner and storing `local-ollama-fallback:<model>` in SQLite (`copilot_chat_history`).
+* **Advice Outcome Tracker:** Audits saved reference prices (`cmp_at_time`) against subsequent NSE closes to track 7D/30D outcome performance transparently.
+
+---
+
+## 4. 5-Gate Local Ollama Benchmark & Weekly Maintenance
+
+To prevent blind model regressions or SSD exhaustion on 16 GB Apple Silicon machines (`ollama_benchmark.py`, `ollama_maintenance.py`):
+
+* **5 Expectation Gates (0–100 Scorecard):** Tests every candidate model side-by-side on: *(1) Numerical Faithfulness*, *(2) Plain English Jargon Exclusion*, *(3) Devanagari Hindi Fluency*, *(4) P/E & Low-Debt Math Grounding*, and *(5) Latency/Throughput (`<= 45s` avg)*. Only passing candidates (`gemma4:e4b`: `95/100`) earn automatic promotion in UI dropdowns and fallback selection.
+* **Strict Zero-Deletion & Free-Disk Guard:** Weekly update checks verify `>= 10 GB` free SSD before refreshing SHA-256 layer digests or querying `ollama.com` / GitHub Releases, and **never execute `ollama rm` automatically**.

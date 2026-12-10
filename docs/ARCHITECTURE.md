@@ -81,12 +81,16 @@ erDiagram
     portfolio_accounts ||--o{ portfolio_lots : "FIFO tax lots"
     portfolio_accounts ||--o{ realized_trades : "closed exits"
     portfolio_accounts ||--o{ capital_ledger : "cash margins"
+    portfolio_accounts ||--o{ copilot_chat_history : "Market Saarthi threads & ref CMPs"
 ```
 
 * **Public Market Tables (`daily_bhavcopy`, `fo_open_interest`, `stock_fundamentals`, `system_audit_log`, `ai_dossiers`, `fii_dii_daily`):** Market-wide exchange data, safely eligible for optional cloud sync.
-* **Air-Gapped Personal Vault (`user_portfolio`, `portfolio_lots`, `realized_trades`, `capital_ledger`):** Remains 100% local in SQLite (`nse_data.db`), never transmitted externally.
+* **Air-Gapped Personal Vault (`user_portfolio`, `portfolio_lots`, `realized_trades`, `capital_ledger`, `copilot_chat_history`):** Remains 100% local in SQLite (`nse_data.db`), never transmitted externally.
 
 ### Statutory FIFO & Finance Act 2024 Tax Rules
 * **Live + Manual Hybrid Sync:** Supports OAuth 2.0 direct synchronization with **Upstox API v2** alongside multi-year CSV/Excel `.xlsx` trade book ingestion for manual brokers (ICICI Direct, Zerodha, HDFC Securities).
+* **Legacy Symbol Aliasing & Corporate Action Cost Adjustment:** Canonicalizes legacy broker ticker codes to active NSE symbols across live valuation and Bhavcopy joins, reconciles capital ledgers cleanly, and records stock split, bonus, and demerger cost adjustments with an audit trail.
+* **Today's Attention Strip & Safety Stop Suggestions:** Surfaces immediate Stop Breaches and proximity alerts (`<= 3.5%` to SL or Target), with previewable Swing (`2x ATR`) and Positional (`3x ATR`) Safety SL/Target assignment for unprotected holdings.
+* **Tax-Aware Capital Rotation Simulator (`Sell Weak → Buy Strong`):** Ranks weak/lagging exit candidates alongside holding duration (`LTCG >= 365d` vs. `STCG < 365d`) and estimated net freed cash paired with top non-held **India 2030 Mega-Trend** replacements.
 * **FIFO Lot Matching:** Matches sell executions chronologically against oldest open purchase lots to determine exact realized P&L and holding duration.
 * **Tax Regime Engine:** Computes Short-Term Capital Gains (**STCG at 20%**) vs. Long-Term Capital Gains (**LTCG at 12.5%** above the **₹1.25 Lakh** annual exemption per PAN/account), generates **330–365 day LTCG cliff alerts**, identifies **Tax-Loss Harvesting** candidates, and exports styled **CA-ready ITR-2 / Schedule CG Excel workbooks** via `OpenPyXL`.
