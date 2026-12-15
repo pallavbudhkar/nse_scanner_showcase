@@ -29,14 +29,17 @@ The screening subsystem operates over ~2,000+ active NSE cash equities using vec
 
 ## 2. Conviction Scoring & Confluent S&R Engine
 
-### 5-Pillar Institutional Conviction Score (ICS: 0–100)
-Every candidate receives an objective, transparent composite score across five institutional dimensions:
+### Unified Institutional Conviction Score (`XX/100`) vs. Descriptive Conviction
+Every candidate across Rail 1 (Volume Breakouts), Rail 2A (52W-Low Reversals), Rail 2B (52W-High Coils), and Discretionary checks receives both a standardized numeric **`ICS Score` (`XX/100`, High `>= 70`, Moderate `50–69`, Low `< 50`)** and a distinct plain-English **`Conviction Reason`**:
 
 1. **Delivery & Volume Footprint (25 pts):** Surge multiple relative to 10-day baseline and delivery absorption %.
 2. **F&O Derivatives Smart Money (20 pts):** Alignment with Futures Open Interest build-up (`Long Build-Up` / `Short Covering`).
 3. **NSE Bulk & Block Deals (20 pts):** Institutional deal footprint verified against daily exchange disclosures.
-4. **Brokerage Analyst Consensus (20 pts):** Aggregated research house ratings and consensus target upside.
-5. **Institutional & Promoter Base (15 pts):** FII + DII float stability and promoter skin-in-the-game.
+4. **Brokerage Analyst Consensus (20 pts):** Consensus ratings and upside % (marked `Unrated` when unavailable).
+5. **Institutional & Promoter Base (15 pts):** Total institutional ownership (`FIIs % + DIIs %` of total company equity) + promoter stake.
+6. **Quarterly Earnings Growth Modifier (-20 to +15 pts):** Consolidated YoY PAT/Sales growth and OPM expansion.
+
+*(Full definitions for all scores, rails, SL/Target rationales, and F&O/delivery badges live in [`METRICS_AND_PHRASES_GLOSSARY.md`](references/METRICS_AND_PHRASES_GLOSSARY.md).)*
 
 ### Confluent Support/Resistance & Anti-Stop-Hunting Buffer
 Instead of arbitrary percentage stops, the Confluent Level Engine anchors risk levels to real market microstructure:
