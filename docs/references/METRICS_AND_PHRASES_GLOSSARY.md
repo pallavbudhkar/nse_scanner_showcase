@@ -6,11 +6,10 @@ Plain-English definitions for every score, badge, strategy rail, target rational
 
 ## Unified Recommendation Architecture (Action Board + Breakout Scanner)
 
-Both workflows now live inside **one single page (`🎯 Action Board & Breakout Scanner`)** so you never get two contradicting stock counts or duplicate sizing tables:
+Both workflows now live inside **one focused 2-tab page (`🎯 Action Board & Breakout Scanner`)** showing only your Top 4–5 vetted setups by default:
 
-- **Tab 1 — `🎯 Today's Actionable Basket`**: The **single source of BUY recommendations and Rupee share quantities**, combining up to 3 rails (Volume Breakouts, 52W-Low Value Reversals, 52W-High Coils) plus any custom/pinned stocks sized against your live Demat cash and active Sizing Strategy (`Deploy Full Capital` or `Strict 1% Risk Cap`).
-- **Tab 2 — `📊 Breakout Universe & Brackets`**: Every single-day delivery breakout meeting technical filters (`Deliv >= 50%`, `Surge >= 2.0x`, `>= 25k shares`), filterable by Market Bracket, Delivery Tier, India 2030 Mega-Trend, and Accumulation History — with a 1-click **Pin to Action Basket** control.
-- **Tab 3 — `🔬 Deep Chart, ICS Pillars & AI Dossier`**: Full multi-horizon ATR calculator, 6-pillar ICS meter, 60-day accumulation history, 4-quarter earnings/peers/news, candlestick chart, and streaming AI Dossier for any selected stock.
+- **Tab 1 — `🎯 Today's Actionable Picks (Top 4–5)`**: The **single source of BUY recommendations and Rupee share quantities**, combining only candidates that passed every technical surge, liquidity, and fundamental safety gate across Volume Breakouts, 52W-Low Value Reversals, and 52W-High Coils. Leftover backup swaps (`#5–#9`) and **Screened-Out / Blocked Breakouts** (with exact failure reasons) remain tucked cleanly inside an optional collapsed audit drawer.
+- **Tab 2 — `🔬 Deep Chart, ICS Pillars & AI Dossier`**: Full multi-horizon ATR calculator, 6-pillar ICS meter, 60-day accumulation history, 4-quarter earnings/peers/news, candlestick chart, and streaming AI Dossier for any selected stock.
 
 ---
 
