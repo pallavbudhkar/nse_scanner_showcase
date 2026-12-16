@@ -68,7 +68,7 @@ flowchart LR
 | **🔌 Official NSE MCP Integration** | Direct JSON-RPC 2.0 client connecting to `mcp.nseindia.in` Streamable HTTP servers with 60s caching and a 3-failure circuit breaker for live indices, exchange breadth, and upcoming corporate action ex-date risk banners. | [`AI_AND_MCP_DESIGN.md`](docs/AI_AND_MCP_DESIGN.md#2-official-nse-mcp-protocol-integration) |
 | **🤖 Market Saarthi & Benchmarked Local AI** | Live-grounded conversational portfolio advisor in **Plain English** or **हिंदी (देवनागरी)** with deterministic SL/Target rankings, `429`/`503` Gemini→Ollama failover, advice outcome tracking, and a 5-gate Ollama benchmark & weekly updater (`gemma4:e4b` / `qwen3.5`). | [`AI_AND_MCP_DESIGN.md`](docs/AI_AND_MCP_DESIGN.md) |
 | **💼 Multi-Demat, Hygiene & Tax Engine** | OAuth 2.0 Upstox API v2 sync + CSV/`.xlsx` FIFO lot reconstruction; broker symbol aliasing & split/demerger adjuster; auto-suggested ATR safety stops & attention strip; tax-aware **Sell Weak → Buy Strong** capital rotation; Finance Act 2024 STCG/LTCG engine & ITR-2 export. | [`ARCHITECTURE.md`](docs/ARCHITECTURE.md#4-multi-demat-fifo-accounting--indian-tax-engine) |
-| **🧪 Verification & Auditability** | **150 automated `unittest` cases** across 8 isolated test suites plus automated forward OHLC accuracy evaluation, Market Saarthi advice outcome auditing, and 6-factor weekly journal post-mortems. | [`TESTING_AND_QA.md`](docs/TESTING_AND_QA.md) |
+| **🧪 Verification & Auditability** | **151 automated `unittest` cases** across 8 isolated test suites plus automated forward OHLC accuracy evaluation, Market Saarthi advice outcome auditing, and 6-factor weekly journal post-mortems. | [`TESTING_AND_QA.md`](docs/TESTING_AND_QA.md) |
 
 ---
 

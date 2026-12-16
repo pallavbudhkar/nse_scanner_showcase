@@ -66,7 +66,7 @@ Each pure-play (50+ curated leaders plus custom user-mapped symbols) is scored a
   * `🚀 Emerging Base Breakout` (clearing multi-week consolidation on volume)
   * `🛡️ Base Building` (range consolidation suited for staggered tranches)
   * `⚠️ Overextended` ($>15\%$ stretched above 50-DMA or overbought RSI)
-* **Portfolio Gap Analyzer:** Computes live capital exposure per theme across connected Demat accounts and flags 0% allocation blind spots.
+* **Portfolio Gap & Execution Playbook:** Computes live market-value exposure strictly against the core long-term Demat, surfaces prominent Theme attribution pills on Dip/Breakout cards, and generates exact tranche quantities (`50/50` Dip, `60/40` Breakout, Monthly SIP, or `Wait for Dip`), target dip prices, `2–5+ yr` horizons, and `-12%` below 200-DMA Thesis Review Floors.
 
 ---
 
