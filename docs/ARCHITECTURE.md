@@ -20,10 +20,11 @@ The screening subsystem operates over ~2,000+ active NSE cash equities using vec
 | **LDV** | $\text{₹}20\text{L} - \text{₹}1\text{ Cr}$ | Selective high-conviction swing setups |
 | **VLDV** | $< \text{₹}20\text{L}$ | Excluded from automated recommendations via ₹1 Cr turnover floor |
 
-### Classical Price Action & Sector Breadth
+### Classical Price Action & Multi-Week Sector Rotation
 * **52-Week Low Value Reversal:** Detects fundamentally sound companies stabilizing within tight proximity of 52W lows with rising delivery absorption.
 * **Stage-1 Base Coils & Mean Reversion:** Flags volatility contraction near 52W highs and oversold RSI snapbacks.
-* **Sector Counter-Trend Radar:** Evaluates NSE sector index breadth and isolates relative-strength leaders bucking broad market weakness.
+* **Multi-Week Persistent Swing Themes (`5D + 15D` Rotation):** Separates true multi-week institutional sector waves (`5D > 0%`, `15D > 0%`, `>= 3/5` green sessions, `+4` ICS tie-breaker) from unproven 1-day bounces (`⚡ 1D Spike — Needs Follow-Through`, `+0` ICS) and persistent drags (`-4` ICS).
+* **Sector Counter-Trend Radar:** Evaluates NSE sector index breadth and isolates relative-strength leaders bucking broad sector weakness (`0` drag penalty).
 
 ---
 
