@@ -24,6 +24,7 @@ The screening subsystem operates over ~2,000+ active NSE cash equities using vec
 * **52-Week Low Value Reversal:** Detects fundamentally sound companies stabilizing within tight proximity of 52W lows with rising delivery absorption.
 * **Stage-1 Base Coils & Mean Reversion:** Flags volatility contraction near 52W highs and oversold RSI snapbacks.
 * **Multi-Week Persistent Swing Themes (`5D + 15D` Rotation):** Separates true multi-week institutional sector waves (`5D > 0%`, `15D > 0%`, `>= 3/5` green sessions, `+4` ICS tie-breaker) from unproven 1-day bounces (`⚡ 1D Spike — Needs Follow-Through`, `+0` ICS) and persistent drags (`-4` ICS).
+* **9:45 AM Morning Pre-Trade Re-Validator & Opening Trap Filter:** Re-validates the previous evening's Top 4–5 setups and `#5+` Backup Swaps against live `09:15–09:45 AM` 1-minute OHLCV microstructure (`Open`, **Intraday VWAP**, `9:45` Opening Range High/Low), **Live R:R compression** (`GAP_UP_TRAP` / `OPENING_FADE` / `STOP_BREACHED`), overnight news & NSE corporate ex-dates, and live Nifty/VIX morning macro shifts (`ALIGNED` vs `CAUTION` vs `RISK_OFF`), auto-recommending confirmed Backup Swaps while keeping structural Stop Losses fixed.
 * **Sector Counter-Trend Radar:** Evaluates NSE sector index breadth and isolates relative-strength leaders bucking broad sector weakness (`0` drag penalty).
 
 ---
