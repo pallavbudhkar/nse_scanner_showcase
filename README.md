@@ -4,7 +4,7 @@
 [![Streamlit](https://img.shields.io/badge/UI-Streamlit%20%2B%20Plotly-FF4B4B.svg)](https://streamlit.io/)
 [![Local AI](https://img.shields.io/badge/AI-Market%20Saarthi%20%2B%20Ollama%20RAG-7C3AED.svg)](docs/AI_AND_MCP_DESIGN.md)
 [![NSE MCP](https://img.shields.io/badge/Protocol-Official%20NSE%20MCP-059669.svg)](docs/AI_AND_MCP_DESIGN.md)
-[![Tests](https://img.shields.io/badge/QA-135%20Automated%20Unit%20Tests-10B981.svg)](docs/TESTING_AND_QA.md)
+[![Tests](https://img.shields.io/badge/QA-156%20Automated%20Unit%20Tests-10B981.svg)](docs/TESTING_AND_QA.md)
 [![License](https://img.shields.io/badge/Source%20Code-Private%20%7C%20All%20Rights%20Reserved-334155.svg)](#source-code-access--intellectual-property)
 
 > **Public Portfolio Showcase Repository.**  
@@ -16,7 +16,7 @@
 
 **NSE Institutional Delivery Radar** is a full-stack quantitative equity screening, thematic wealth accumulation, and multi-broker portfolio tax intelligence platform built for the **Indian Equity Markets (NSE & BSE)**. The platform ingests daily exchange Bhavcopy files, F&O open interest, institutional FII/DII flows, and bulk/block deal feeds into a local **SQLAlchemy/SQLite** vault (with optional async **Supabase PostgreSQL** sync for public analytics) to detect high-conviction delivery breakouts, 52-week structural turning points, and multi-year thematic accumulation opportunities.
 
-Built with **Python**, **Streamlit**, **Pandas**, **NumPy**, and **Plotly**, the application features live **Upstox API v2** (OAuth 2.0) Demat synchronization alongside a statutory FIFO trade book reconciler that computes Indian Finance Act 2024 STCG/LTCG tax liabilities, tax-aware capital rotation (`Sell Weak → Buy Strong`), corporate split/demerger adjustments, auto safety stop recommendations, and CA-ready **OpenPyXL** Excel/ITR-2 exports. On the intelligence layer, a grounded RAG pipeline streams local **Ollama** dossiers (`gemma4:e4b` / `qwen3.5:latest`, verified by a 5-gate hardware benchmark and weekly disk-guarded updater), **🧭 Market Saarthi** delivers live-grounded conversational portfolio advice in **Plain English** or **Devanagari Hindi (`देवनागरी`)** with resilient cloud-to-local failover and outcome tracking, and integration with NSE’s official Streamable HTTP **Model Context Protocol (MCP)** servers supplies zero-auth live benchmarks and corporate action risk alerts. Reliability is verified by **135 automated `unittest` cases** across eight isolated suites.
+Built with **Python**, **Streamlit**, **Pandas**, **NumPy**, and **Plotly**, the application features live **Upstox API v2** (OAuth 2.0) Demat synchronization alongside a statutory FIFO trade book reconciler that computes Indian Finance Act 2024 STCG/LTCG tax liabilities, tax-aware capital rotation (`Sell Weak → Buy Strong`), corporate split/demerger adjustments, auto safety stop recommendations, and CA-ready **OpenPyXL** Excel/ITR-2 exports. On the intelligence layer, a grounded RAG pipeline streams local **Ollama** dossiers (`gemma4:e4b` / `qwen3.5:latest`, verified by a 5-gate hardware benchmark and weekly disk-guarded updater), **🧭 Market Saarthi** delivers live-grounded conversational portfolio advice in **Plain English** or **Devanagari Hindi (`देवनागरी`)** with resilient cloud-to-local failover and outcome tracking, and integration with NSE’s official Streamable HTTP **Model Context Protocol (MCP)** servers supplies zero-auth live benchmarks and corporate action risk alerts. Reliable AI and protocol grounding are verified by **156 automated `unittest` cases** across eight isolated suites.
 
 ---
 
@@ -63,12 +63,12 @@ flowchart LR
 | Domain | Key Engineering Highlights | Deep Dive |
 | :--- | :--- | :--- |
 | **📊 Focused 2-Tab Action Board & Scanner** | Noise-free 2-tab cockpit displaying only the **Top 4–5 highest-ICS vetted picks** across Volume Breakouts, 52W-Low Reversals & Stage-1 Coils + What-If Matrix, a live **Multi-Week Swing Themes (5D + 15D Sector Rotation)** strip filtering out 1-day spikes, an optional collapsed **Elimination Funnel & Backup Swaps** drawer, **Deep Chart & AI Dossier**, and an inline searchable [Glossary](docs/references/METRICS_AND_PHRASES_GLOSSARY.md). | [`ARCHITECTURE.md`](docs/ARCHITECTURE.md#1-vectorized-breakout--price-action-pipelines) |
-| **🏆 Confluent S&R & Unified ICS** | 100-point **Institutional Conviction Score (`XX/100`)** separated cleanly from descriptive **Conviction Reasons** across all strategy rails (`>=70` High Conviction), paired with **Confluent S&R** (20-EMA/50-DMA, SuperTrend, VPOC, Anti-Hunt & Front-Run buffers). | [`ARCHITECTURE.md`](docs/ARCHITECTURE.md#2-conviction-scoring--confluent-sr-engine) |
+| **🏆 Confluent S&R, ICS & CAPM Risk** | 100-point **Institutional Conviction Score (`XX/100`)** separated cleanly from descriptive **Conviction Reasons** across all strategy rails (`>=70` High Conviction), **Confluent S&R** (20-EMA/50-DMA, SuperTrend, VPOC, Anti-Hunt & Front-Run buffers), and vectorized **CAPM Alpha (`α`) & Beta (`β`)** computed offline across ~2,879 NSE stocks (`NIFTYBEES` benchmark, 6.5% Rf). | [`ARCHITECTURE.md`](docs/ARCHITECTURE.md#2-conviction-scoring--confluent-sr-engine) |
 | **🏛️ India 2030 Mega-Trends** | Long-term compounding cockpit dedicated to the core long-term investing Demat across 5 structural Indian growth themes (*Semiconductors & EMS, Renewables, Defence & Aerospace, Capital Goods, AI & Digital Infra*) featuring a **Staggered SIP Deployment Planner**, live `surge_x` Breakout detection, Ranked Theme Scorecards, in-app Candlestick/Ratio modals, and 0–100 Quality Moat scores. | [`ARCHITECTURE.md`](docs/ARCHITECTURE.md#3-india-2030-mega-trends--accumulation-engine) |
 | **🔌 Official NSE MCP Integration** | Direct JSON-RPC 2.0 client connecting to `mcp.nseindia.in` Streamable HTTP servers with 60s caching and a 3-failure circuit breaker for live indices, exchange breadth, and upcoming corporate action ex-date risk banners. | [`AI_AND_MCP_DESIGN.md`](docs/AI_AND_MCP_DESIGN.md#2-official-nse-mcp-protocol-integration) |
 | **🤖 Market Saarthi & Benchmarked Local AI** | Live-grounded conversational portfolio advisor in **Plain English** or **हिंदी (देवनागरी)** with deterministic SL/Target rankings, `429`/`503` Gemini→Ollama failover, advice outcome tracking, and a 5-gate Ollama benchmark & weekly updater (`gemma4:e4b` / `qwen3.5`). | [`AI_AND_MCP_DESIGN.md`](docs/AI_AND_MCP_DESIGN.md) |
-| **💼 Multi-Demat, Hygiene & Tax Engine** | OAuth 2.0 Upstox API v2 sync + CSV/`.xlsx` FIFO lot reconstruction; broker symbol aliasing & split/demerger adjuster; auto-suggested ATR safety stops & attention strip; tax-aware **Sell Weak → Buy Strong** capital rotation; Finance Act 2024 STCG/LTCG engine & ITR-2 export. | [`ARCHITECTURE.md`](docs/ARCHITECTURE.md#4-multi-demat-fifo-accounting--indian-tax-engine) |
-| **🧪 Verification & Auditability** | **153 automated `unittest` cases** across 8 isolated test suites plus automated forward OHLC accuracy evaluation, Market Saarthi advice outcome auditing, and 6-factor weekly journal post-mortems. | [`TESTING_AND_QA.md`](docs/TESTING_AND_QA.md) |
+| **💼 Multi-Demat, Complementary Triage & Tax Engine** | OAuth 2.0 Upstox API v2 sync + CSV/`.xlsx` FIFO lot reconstruction; soft-archivable secondary Demats with full lot preservation; **Cross-Demat Complementary Strategy Triage** (Swing vs Core LT) & NSE MCP corporate-action alerts; broker symbol aliasing; auto safety stops; Finance Act 2024 STCG/LTCG engine & ITR-2 export. | [`ARCHITECTURE.md`](docs/ARCHITECTURE.md#4-multi-demat-fifo-accounting--indian-tax-engine) |
+| **🧪 Verification & Auditability** | **156 automated `unittest` cases** across 8 isolated test suites plus automated forward OHLC accuracy evaluation, Market Saarthi advice outcome auditing, and 6-factor weekly journal post-mortems. | [`TESTING_AND_QA.md`](docs/TESTING_AND_QA.md) |
 
 ---
 
@@ -111,7 +111,7 @@ All screenshots below show **public market analytics only** (no personal Demat b
 
 * 🏗️ [**System Architecture & Database Schema**](docs/ARCHITECTURE.md)
 * 🤖 [**Local AI Grounded RAG & Official NSE MCP Design**](docs/AI_AND_MCP_DESIGN.md)
-* 🧪 [**Testing, QA Strategy & Regression Coverage (135 Tests)**](docs/TESTING_AND_QA.md)
+* 🧪 [**Testing, QA Strategy & Regression Coverage (156 Tests)**](docs/TESTING_AND_QA.md)
 
 ---
 

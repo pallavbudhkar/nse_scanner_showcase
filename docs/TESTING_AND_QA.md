@@ -1,10 +1,10 @@
 # 🧪 Testing, Quality Assurance & Verification Strategy
 
-Reliability across financial calculations, tax accounting, external broker/exchange APIs, AI failover, and recommendation gating is enforced through **153 automated `unittest` cases** across eight modular test suites.
+Reliability across financial calculations, tax accounting, external broker/exchange APIs, AI failover, and recommendation gating is enforced through **156 automated `unittest` cases** across eight modular test suites.
 
 ---
 
-## 📊 Test Suite Inventory (153 Automated Tests)
+## 📊 Test Suite Inventory (156 Automated Tests)
 
 | Suite File | Cases | Focus & Verified Invariants |
 | :--- | :---: | :--- |
@@ -14,9 +14,9 @@ Reliability across financial calculations, tax accounting, external broker/excha
 | **`test_thematic_engine.py`** | **10** | Five-theme taxonomy completeness & duplicate/ticker hygiene, 0–100 Fundamental Quality & Moat scoring, Accumulation Stage classification, SQLite custom pure-play CRUD, Bhavcopy CMP portfolio exposure analysis, Demat strategy-role profiles, stage-aware staggered Buy Playbook sizing, and 5D+15D Multi-Week Persistent Swing Theme vs. 1-day spike gating. |
 | **`test_copilot_engine.py`** | **10** | Market Saarthi symbol extraction (including exchange-phrase safety), deterministic Closest-to-SL/Target rankings, scale-in & long-term uncapped SL/Target policy guardrails, Demat horizon/strategy role separation & 5D+15D swing theme prompt injection, SQLite thread persistence, Gemini `429`/`503` failover, Claude SSE, and Local Ollama fallback attribution. |
 | **`test_ollama_maintenance.py`** | **5** | Strict zero-deletion guarantee, `< 10 GB` free-disk download block, `ollama.com` tag discovery, 5-gate Devanagari Hindi & Plain English jargon scoring, and benchmark-ranked model selection. |
-| **`test_portfolio_enhancements.py`** | **7** | Legacy broker symbol aliasing, corporate split/demerger cost adjustment, capital ledger reconciliation, horizon-aware SL/Target & mature `+40%` profit-floor guardrails, tax-aware capital rotation (`LTCG`/`STCG`), BSE-only NSE symbol sync, and Saarthi advice outcome tracking. |
+| **`test_portfolio_enhancements.py`** | **9** | Legacy broker symbol aliasing, soft-archived Demat filtering with full lot preservation, vectorized CAPM `α`/`β` & Cross-Demat Complementary Triage, evening dispatcher portfolio/corporate-action alert blocks, AI dossier CAPM injection, horizon-aware SL/Target & `+40%` profit-floor guardrails, tax-aware capital rotation (`LTCG`/`STCG`), BSE-only NSE symbol sync, and Saarthi advice outcome tracking. |
 | **`test_icici_manual_system.py`** | **3** | Full and partial trade exit accounting with brokerage charges, STCG/LTCG classification, lot quantity decrementing, and native Excel `.xlsx` broker statement header detection with disclaimer stripping. |
-| **Total** | **153** | **Executed cleanly via `unittest` with mocked network/API boundaries** |
+| **Total** | **156** | **Executed cleanly via `unittest` with mocked network/API boundaries** |
 
 ---
 

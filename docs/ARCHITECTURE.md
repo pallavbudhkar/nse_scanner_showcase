@@ -48,6 +48,11 @@ Instead of arbitrary percentage stops, the Confluent Level Engine anchors risk l
 * **Psychological Stop-Hunt Protection:** If a calculated stop-loss sits inside a vulnerable liquidity sweep cluster around a psychological round number $R$ ($0.995R \le \text{SL} \le 1.012R$), the engine automatically nudges the stop below the round level ($0.992R$, subject to max-risk bounds) to avoid stop-hunting wicks.
 * **Target Front-Running:** Targets sitting near round sell walls are nudged slightly below ($0.994R$) to improve limit fill probability.
 
+### Vectorized CAPM Alpha ($\alpha$) & Beta ($\beta$) Risk Engine
+Computed offline in under `0.5s` across ~2,879 NSE cash equities via aligned `daily_bhavcopy` returns against the `NIFTYBEES` benchmark index (`6.5%` annualized T-Bill risk-free rate $R_f$):
+* **Hybrid Window Calibration:** Employs exact-window `Period Alpha` when `< 200` trading sessions are present (preventing noisy short-window annual extrapolation) and upgrades seamlessly to annualized `1Y Jensen's Alpha` once `200+` sessions are accumulated.
+* **Omnipresent Telemetry:** Rendered uniformly across Action Board cards & comparison tables, India 2030 Mega-Trends scorecards, Price Action Radar, Portfolio health valuations, Telegram/WhatsApp dispatches, Market Saarthi live context, and grounded AI Stock Dossiers.
+
 ---
 
 ## 3. India 2030 Mega-Trends & Accumulation Engine
@@ -93,6 +98,7 @@ erDiagram
 
 ### Statutory FIFO & Finance Act 2024 Tax Rules
 * **Live + Manual Hybrid Sync:** Supports OAuth 2.0 direct synchronization with **Upstox API v2** alongside multi-year CSV/Excel `.xlsx` trade book ingestion for manual brokers (ICICI Direct, Zerodha, HDFC Securities).
+* **Soft-Archived Secondary Demats & Complementary Cross-Demat Triage:** Secondary family Demats can be soft-deactivated (`is_active = 0`) to keep working views focused while preserving 100% of underlying tax lots and ledger records for 1-click reactivation. Active Long-Term Core holdings remain eligible for short-term Swing setups with explicit **`Core LT + Complementary Swing`** guidance, combined sector-exposure guards, and **Official NSE MCP Corporate Action** lookahead banners across both UI cards and evening Telegram alerts.
 * **Legacy Symbol Aliasing & Corporate Action Cost Adjustment:** Canonicalizes legacy broker ticker codes to active NSE symbols across live valuation and Bhavcopy joins, reconciles capital ledgers cleanly, and records stock split, bonus, and demerger cost adjustments with an audit trail.
 * **Today's Attention Strip & Horizon-Aware Protection:** Enforces strict Stop Breaches, proximity alerts, and Swing (`2x ATR`) / Positional (`3x ATR`) SL + Targets on active trading books, while keeping Long-Term Equity SIP accounts uncapped (`Target = None`) during early accumulation and offering optional Trailing Profit Floors (`20%` trail) only on mature `>= +40%` winners.
 * **Tax-Aware Capital Rotation Simulator (`Sell Weak → Buy Strong`):** Ranks weak/lagging exit candidates alongside holding duration (`LTCG >= 365d` vs. `STCG < 365d`) and estimated net freed cash paired with top non-held **India 2030 Mega-Trend** replacements.
