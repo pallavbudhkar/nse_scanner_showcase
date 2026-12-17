@@ -1,10 +1,10 @@
 # 🧪 Testing, Quality Assurance & Verification Strategy
 
-Reliability across financial calculations, tax accounting, external broker/exchange APIs, AI failover, and recommendation gating is enforced through **164 automated `unittest` cases** across ten modular test suites.
+Reliability across financial calculations, tax accounting, external broker/exchange APIs, AI failover, strategy backtesting, and recommendation gating is enforced through **169 automated `unittest` cases** across eleven modular test suites.
 
 ---
 
-## 📊 Test Suite Inventory (164 Automated Tests)
+## 📊 Test Suite Inventory (169 Automated Tests)
 
 | Suite File | Cases | Focus & Verified Invariants |
 | :--- | :---: | :--- |
@@ -17,8 +17,9 @@ Reliability across financial calculations, tax accounting, external broker/excha
 | **`test_portfolio_enhancements.py`** | **9** | Legacy broker symbol aliasing, soft-archived Demat filtering with full lot preservation, vectorized CAPM `α`/`β` & Cross-Demat Complementary Triage, evening dispatcher portfolio/corporate-action alert blocks, AI dossier CAPM injection, horizon-aware SL/Target & `+40%` profit-floor guardrails, tax-aware capital rotation (`LTCG`/`STCG`), BSE-only NSE symbol sync, and Saarthi advice outcome tracking. |
 | **`test_morning_validator.py`** | **4** | `09:15–09:45 AM` 1-minute VWAP/ORB/gap microstructure extraction, 5-Gate Morning Pre-Trade Validation (`STOP_BREACHED`, `EVENT_CAUTION`, `GAP_UP_TRAP`, `OPENING_FADE`, `WAIT_VWAP`, `CONFIRMED_BUY`), Live R:R recalculation & Backup Swap matching, Telegram morning brief formatting, and Nifty/VIX morning macro shift classification. |
 | **`test_ratio_screener_phase_b.py`** | **4** | Extended Screener.in HTML parsing (`Piotroski F-Score`, `5Y OCF/PAT`, `FII QoQ Δ`, `FCF Margin`), SQLite schema persistence, Moneycontrol Pro cookie health diagnostics, all 4 Hard-Gate + Soft-Scored Screener Presets with Banking/NBFC debt exemptions, and Quality Moat score bonuses. |
+| **`test_strategy_backtester.py`** | **5** | Strict offline point-in-time replay (no live VIX/Crude lookahead leakage), `50%` Target 1 partial + Entry Breakeven trail to Target 2 runner accounting, gap-adjusted Stop Loss fills, `T+1 Morning Gap-Trap Filter` (`Open <= SL`, `gap >= +3.5%`, `Live R:R < 1.25:1`), `AMBIGUOUS` same-candle SL/T1 guard, and dual-mode attribution metrics. |
 | **`test_icici_manual_system.py`** | **3** | Full and partial trade exit accounting with brokerage charges, STCG/LTCG classification, lot quantity decrementing, and native Excel `.xlsx` broker statement header detection with disclaimer stripping. |
-| **Total** | **164** | **Executed cleanly via `unittest` with mocked network/API boundaries** |
+| **Total** | **169** | **Executed cleanly via `unittest` with mocked network/API boundaries** |
 
 ---
 
